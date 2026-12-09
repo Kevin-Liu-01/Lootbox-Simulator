@@ -142,7 +142,14 @@ const LootBoxOpening: React.FC<LootBoxAnimationProps> = ({
               ))}
             </div>
           </Flex>
-          <Text className="text-sm text-gray-300">Created by Kevin Liu</Text>
+          <Text className="text-sm text-gray-300">
+            <a
+              href="https://www.kevinliu.studio"
+              className="transition-colors hover:text-gray-200"
+            >
+              Kevin Liu
+            </a>
+          </Text>
           <Text className="mt-1 text-sm text-gray-400">
             <a
               href="https://github.com/Kevin-Liu-01/Lootbox-Simulator"

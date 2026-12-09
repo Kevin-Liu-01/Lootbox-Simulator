@@ -73,12 +73,38 @@ export const metadata: Metadata = {
   category: "games",
 };
 
+// The game's author: the same Person (by @id) as on www.kevinliu.studio, so search engines read one author across
+// Kevin's sites.
+const KEVIN = {
+  "@type": "Person",
+  "@id": "https://www.kevinliu.studio/#kevin",
+  name: "Kevin Liu",
+  url: "https://www.kevinliu.studio",
+  sameAs: [
+    "https://github.com/Kevin-Liu-01",
+    "https://x.com/kevskgs",
+    "https://www.linkedin.com/in/kevin-liu-princeton",
+  ],
+};
+const JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Lootbox Simulator",
+  url: siteUrl,
+  author: KEVIN,
+  creator: KEVIN,
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${GeistSans.variable}`}>
       <body className="min-h-screen bg-[#0f0d1a] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON_LD }}
+        />
         <Theme>{children}</Theme>
       </body>
     </html>
