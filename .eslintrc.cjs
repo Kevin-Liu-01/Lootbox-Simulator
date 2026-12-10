@@ -1,5 +1,6 @@
 /** @type {import("eslint").Linter.Config} */
 const config = {
+  "root": true,
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "project": true
@@ -13,6 +14,8 @@ const config = {
     "plugin:@typescript-eslint/stylistic-type-checked"
   ],
   "rules": {
+    // Art ships pre-sized as WebP under public/art, so next/image would only add a resize hop.
+    "@next/next/no-img-element": "off",
     "@typescript-eslint/array-type": "off",
     "@typescript-eslint/consistent-type-definitions": "off",
     "@typescript-eslint/consistent-type-imports": [

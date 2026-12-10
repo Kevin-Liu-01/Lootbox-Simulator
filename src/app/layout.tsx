@@ -1,21 +1,35 @@
 import "~/styles/globals.css";
 
-import { GeistSans } from "geist/font/sans";
-import { type Metadata } from "next";
-import { Theme } from "@radix-ui/themes";
+import { type Metadata, type Viewport } from "next";
+import localFont from "next/font/local";
 
-import "@radix-ui/themes/styles.css";
+// Katagami (OFL 1.1, https://github.com/Kevin-Liu-01/Katagami), subset to Latin.
+const round = localFont({
+  src: "../fonts/KatagamiRound-latin.woff2",
+  weight: "100 900",
+  variable: "--font-round",
+  display: "swap",
+});
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lootboxsimulator.vercel.app";
+export const viewport: Viewport = {
+  themeColor: "#0b0a18",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://lootboxsimulator.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
+    default:
+      "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
     template: "%s | Lootbox Simulator",
   },
   description:
-    "Experience the thrill of opening lootboxes without spending a dime. Unbox crates, summon portals, reveal runes, and collect rare items across multiple game-inspired lootbox types. Quantum Cache, Aether Gate, Chromatic Case, Star Drops, and more await!",
+    "A free browser game of nine loot boxes. Each box shows its real drop table as a ring of odds, a summon spins that ring to pull one item, and your boxes and items save in the browser.",
   keywords: [
     "lootbox",
     "loot box",
@@ -31,8 +45,8 @@ export const metadata: Metadata = {
     "gacha game",
     "RNG",
   ],
-  authors: [{ name: "Lootbox Simulator" }],
-  creator: "Lootbox Simulator",
+  authors: [{ name: "Kevin Liu", url: "https://www.kevinliu.studio" }],
+  creator: "Kevin Liu",
   publisher: "Lootbox Simulator",
   formatDetection: {
     email: false,
@@ -42,15 +56,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
+    title:
+      "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
     description:
-      "Experience the thrill of opening lootboxes without spending a dime. Unbox crates, summon portals, reveal runes, and collect rare items across multiple game-inspired lootbox types.",
+      "Nine free loot boxes. Each box shows its real drop table as a ring of odds, and a summon spins that ring to pull one item.",
     siteName: "Lootbox Simulator",
     images: [
       {
-        url: "/images/gameplay.png",
-        width: 3066,
-        height: 1604,
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
         alt: "Lootbox Simulator – Opening lootboxes and collecting rare items",
       },
     ],
@@ -58,17 +73,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
+    title:
+      "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
     description:
-      "Experience the thrill of opening lootboxes without spending a dime. Unbox crates, summon portals, reveal runes, and collect rare items.",
-    images: ["/images/gameplay.png"],
-    creator: "@lootboxsimulator",
+      "Nine free loot boxes. Each box shows its real drop table as a ring of odds, and a summon spins that ring to pull one item.",
+    images: ["/og.jpg"],
+    creator: "@kevskgs",
   },
   robots: {
     index: true,
     follow: true,
   },
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
   applicationName: "Lootbox Simulator",
   category: "games",
 };
@@ -99,13 +114,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`}>
-      <body className="min-h-screen bg-[#0f0d1a] antialiased">
+    <html lang="en" className={`${round.variable}`}>
+      <body className="bg-ground font-sans text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON_LD }}
         />
-        <Theme>{children}</Theme>
+        {children}
       </body>
     </html>
   );

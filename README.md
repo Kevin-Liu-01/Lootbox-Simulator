@@ -1,29 +1,29 @@
-# Create T3 App
+# Lootbox Simulator
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+A free browser game of nine loot boxes. Each box draws its real drop table as a ring of odds: one segment per item, sized by its chance and coloured by its rarity. Opening a box spins that ring, and the needle stops on what you pulled.
 
-## What's next? How do I make an app with this?
+Play it at [lootboxsimulator.vercel.app](https://lootboxsimulator.vercel.app).
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## How it plays
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+- Nine boxes hold 13 to 31 items each, ranked in six rarities from Common to Legendary. The ring and the table beside it show every item's odds.
+- A summon (Aether Gate, Mega Crystal) pulls one item. A star drop takes five taps first, and its glow climbs toward the rarity it holds. Every other box pulls two to six items.
+- Your boxes and items save in the browser. The Collection shows every item in the game, with the ones you have found in colour.
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+## Develop
 
-## Learn More
+```bash
+pnpm install
+pnpm dev
+```
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+`pnpm check` runs lint and the type check, and `pnpm build` makes the static production build.
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+The drop tables live in `src/game/catalog.ts`, and the draw rules in `src/game/draw.ts`. The odds ring is `src/components/OddsRing.tsx`. Art ships pre-sized as WebP under `public/art`.
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+## Credits
 
-## How do I deploy this?
+Made by [Kevin Liu](https://www.kevinliu.studio). The code is MIT licensed; see `LICENSE`.
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+- Type is [Katagami Round](https://github.com/Kevin-Liu-01/Katagami), under the SIL Open Font License 1.1 (`src/fonts/OFL.txt`).
+- Icons are from [Lucide](https://lucide.dev), under the ISC License.
