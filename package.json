@@ -1,6 +1,14 @@
 {
   "name": "lootbox-simulator",
   "version": "0.1.0",
+  "description": "A free browser game of nine loot boxes, each with its real odds drawn as a ring and its own way of opening.",
+  "homepage": "https://lootboxsimulator.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kevin-Liu-01/Lootbox-Simulator.git"
+  },
+  "license": "MIT",
+  "author": "Kevin Liu (https://www.kevinliu.studio)",
   "private": true,
   "type": "module",
   "scripts": {

@@ -224,10 +224,10 @@ export default function Game() {
                 </span>
               </button>
               <div className="flex gap-2">
-                <div className="flex h-[52px] items-center rounded-m bg-white/[0.06] [box-shadow:inset_0_0_0_1px_var(--line)]">
+                <div className="flex h-[52px] items-center rounded-m bg-white/[0.06] p-1 [box-shadow:inset_0_0_0_1px_var(--line)]">
                   <button
                     type="button"
-                    className="icon-btn h-[52px] w-11"
+                    className="icon-btn h-11 w-10 rounded-[12px]"
                     aria-label="Fewer"
                     onClick={() => setQty((q) => (q === 1 ? MAX_ADD : q - 1))}
                   >
@@ -241,7 +241,7 @@ export default function Game() {
                   </span>
                   <button
                     type="button"
-                    className="icon-btn h-[52px] w-11"
+                    className="icon-btn h-11 w-10 rounded-[12px]"
                     aria-label="More"
                     onClick={() => setQty((q) => Math.min(q + 1, MAX_ADD))}
                   >
@@ -407,7 +407,7 @@ function UndoToast({ text, onUndo }: { text: string; onUndo: () => void }) {
       {text}
       <button
         type="button"
-        className="h-9 rounded-s px-3 text-accent transition-colors hover:bg-white/10"
+        className="h-9 rounded-[8px] px-3 text-accent transition-colors hover:bg-white/10"
         onClick={onUndo}
       >
         Undo
@@ -432,7 +432,7 @@ function Tabs({
     >
       <span
         aria-hidden
-        className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-s bg-white/[0.12] transition-transform duration-[240ms] ease-out"
+        className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-[12px] bg-white/[0.12] transition-transform duration-[240ms] ease-out"
         style={{
           transform: view === "collection" ? "translateX(100%)" : undefined,
         }}
@@ -444,7 +444,7 @@ function Tabs({
           role="tab"
           aria-selected={view === v}
           onClick={() => onView(v)}
-          className={`relative flex h-9 items-center justify-center gap-2 px-3 text-[15px] font-bold transition-colors duration-150 sm:px-4 ${view === v ? "text-ink" : "text-ink-3 hover:text-ink-2"}`}
+          className={`relative flex h-9 items-center justify-center gap-2 rounded-[12px] px-3 text-[15px] font-bold transition-colors duration-150 sm:px-4 ${view === v ? "text-ink" : "text-ink-3 hover:text-ink-2"}`}
         >
           {v === "boxes" ? "Boxes" : "Collection"}
           {v === "collection" && pulls > 0 && (

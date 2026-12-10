@@ -1,0 +1,31 @@
+# Lootbox Simulator
+
+> A free browser game of nine loot boxes. Each box draws its real drop table as a ring of odds, and each box opens its own way. Made by Kevin Liu. MIT licensed.
+
+The whole game is one page at https://lootboxsimulator.vercel.app. It needs no account. Boxes and items save in the browser's localStorage.
+
+## How it plays
+
+- Nine boxes hold 13 to 31 items each, 189 items in all, ranked in six rarities: Common, Rare, Super Rare, Epic, Mythical and Legendary.
+- An item's chance is its weight divided by the box's total weight. The ring and the drop table show every chance.
+- Aether Gate, Mega Crystal and Star Drop pull one item. Every other box pulls two to six.
+- The Open button always holds at least one box.
+- The Collection lists all 189 items, with found ones in colour and a count of each.
+
+## The boxes
+
+- Quantum Cache (Chrono Nexus): the cube glitches, then a beam deals the pull.
+- Star Drop (Galaxy Adventures): each tap climbs one rarity until the star bursts.
+- Mega Crystal (Transformers): the crystal heats and shatters.
+- Treasure Horde (Adventure Saga): the chest rattles and bursts with coins.
+- Aether Gate (Gacha Adventures): three portals open around the ring.
+- Chromatic Case (Battle Royale Legends): a reel of skins slows onto the pull.
+- Abyss Chest (Shadow Depths), Christmas Case (Arctic Wars) and Jungle Cache (Emerald Wilds): sixteen runes light up, and one rune falls into the chest for each item.
+
+## Source
+
+- Code: https://github.com/Kevin-Liu-01/Lootbox-Simulator
+- Drop tables: src/game/catalog.ts
+- Draw rules: src/game/draw.ts
+- Openings: src/game/openings.ts and src/components/Ceremony.tsx
+- Author: https://www.kevinliu.studio
