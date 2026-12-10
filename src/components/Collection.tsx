@@ -65,7 +65,7 @@ function Collection({
                 role="tab"
                 aria-selected={on}
                 onClick={() => setFilter(c.key)}
-                className="flex h-9 shrink-0 items-center gap-2 rounded-s px-3 text-sm font-bold transition-[background,box-shadow,color] duration-150 ease-out"
+                className="flex h-9 shrink-0 items-center gap-2 rounded-[12px] px-3 text-sm font-bold transition-[background,box-shadow,color] duration-150 ease-out"
                 style={{
                   color: on ? color : "var(--ink-2)",
                   background: on ? "oklch(1 0 0 / 0.1)" : "oklch(1 0 0 / 0.04)",
@@ -134,7 +134,7 @@ function Collection({
                         loading="lazy"
                         width={88}
                         height={88}
-                        className="h-[78%] w-[78%] object-contain"
+                        className="h-[78%] w-[78%] rounded-[10px] object-contain"
                         style={
                           n
                             ? undefined

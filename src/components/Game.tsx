@@ -29,6 +29,7 @@ import BoxRail from "./BoxRail";
 import Ceremony from "./Ceremony";
 import Collection from "./Collection";
 import DropTable from "./DropTable";
+import { preloadFx } from "./fx";
 import ItemSheet from "./ItemSheet";
 import OddsRing from "./OddsRing";
 
@@ -67,6 +68,12 @@ export default function Game() {
   const owned = boxCounts.get(box.name) ?? 0;
 
   useEffect(() => warmAudio(), [save.sound]);
+  useEffect(() => {
+    const idle =
+      window.requestIdleCallback ??
+      ((cb: () => void) => window.setTimeout(cb, 1500));
+    idle(preloadFx);
+  }, []);
 
   const notify = useCallback(
     (text: string, undo: () => void) => setToast({ key: uid(), text, undo }),
@@ -87,7 +94,7 @@ export default function Game() {
   const open = useCallback((b: BoxDef) => {
     primeAudio();
     const drops = draw(b);
-    if (!openBox(b, drops)) return;
+    openBox(b, drops);
     setPull({ key: uid(), box: b, drops });
   }, []);
 
@@ -208,12 +215,13 @@ export default function Game() {
             <div className="mt-6 flex max-w-[380px] flex-col gap-3">
               <button
                 type="button"
-                className={`btn ${owned ? "btn-go" : "btn-quiet"} h-[60px] w-full text-[19px]`}
-                disabled={owned === 0}
+                className="btn btn-go h-[60px] w-full text-[19px]"
                 onClick={() => open(box)}
               >
                 Open
-                <span className="tabular text-base opacity-70">{owned}</span>
+                <span className="tabular text-base opacity-70">
+                  {Math.max(owned, 1)}
+                </span>
               </button>
               <div className="flex gap-2">
                 <div className="flex h-[52px] items-center rounded-m bg-white/[0.06] [box-shadow:inset_0_0_0_1px_var(--line)]">
@@ -242,7 +250,7 @@ export default function Game() {
                 </div>
                 <button
                   type="button"
-                  className={`btn ${owned ? "btn-quiet" : "btn-go"} flex-1`}
+                  className="btn btn-quiet flex-1"
                   onClick={() => addBoxes(box, qty)}
                 >
                   Add
@@ -351,10 +359,7 @@ export default function Game() {
           box={pull.box}
           drops={pull.drops}
           left={boxCounts.get(pull.box.name) ?? 0}
-          onAgain={() => {
-            if (!boxCounts.get(pull.box.name)) addBoxes(pull.box, 1);
-            open(pull.box);
-          }}
+          onAgain={() => open(pull.box)}
           onDone={() => setPull(null)}
           onItem={(d) => setSheet({ drop: d, box: pull.box })}
         />

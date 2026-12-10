@@ -33,7 +33,7 @@ function BoxRail({
             aria-label={`${b.name}, ${n} held`}
             aria-pressed={on}
             title={b.name}
-            className="relative grid h-[68px] w-[68px] shrink-0 place-items-center rounded-m transition-[transform,background,box-shadow] duration-200 ease-out [scroll-snap-align:center] hover:-translate-y-0.5 active:scale-95"
+            className="relative grid h-[68px] w-[68px] shrink-0 place-items-center rounded-[18px] transition-[transform,background,box-shadow] duration-200 ease-out [scroll-snap-align:center] hover:-translate-y-0.5 active:scale-95"
             style={{
               "--hue": b.hue,
               background: on
@@ -70,7 +70,7 @@ function BoxRail({
         onClick={onRandom}
         aria-label="Add a random box"
         title="Add a random box"
-        className="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-m bg-[oklch(0.2_0.03_285)] text-ink-2 transition-[transform,color,background] duration-200 ease-out [box-shadow:inset_0_0_0_1px_var(--line)] hover:-translate-y-0.5 hover:text-ink active:scale-95"
+        className="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-[18px] bg-[oklch(0.2_0.03_285)] text-ink-2 transition-[transform,color,background] duration-200 ease-out [box-shadow:inset_0_0_0_1px_var(--line)] hover:-translate-y-0.5 hover:text-ink active:scale-95"
       >
         <DicesIcon size={28} strokeWidth={1.75} />
       </button>

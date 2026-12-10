@@ -129,14 +129,14 @@ export function discardBoxes(
   };
 }
 
-/** Spends one box and saves what it held. Returns the pulled items. */
+/** Spends one box and saves what it held. With none held the box is free, so
+ *  there is always one to open. Returns the pulled items. */
 export function openBox(box: BoxDef, drops: readonly DropDef[]) {
   const idx = save.boxes.findLastIndex((b) => b.name === box.name);
-  if (idx < 0) return null;
   const pulled = drops.map((d) => ({ id: uid(), name: d.name }));
   commit({
     ...save,
-    boxes: save.boxes.filter((_, i) => i !== idx),
+    boxes: idx < 0 ? save.boxes : save.boxes.filter((_, i) => i !== idx),
     items: [...save.items, ...pulled],
   });
   return pulled;

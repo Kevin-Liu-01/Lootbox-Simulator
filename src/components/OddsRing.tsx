@@ -13,7 +13,11 @@ import { RARITIES, type BoxDef, type DropDef } from "~/game/types";
 export type RingHandle = {
   spin: (dropId: string, ms: number) => Promise<void>;
   skip: () => void;
+  /** The rune elements, in ring order. */
+  runes: () => HTMLElement[];
 };
+
+const RUNES = 16;
 
 type Seg = { drop: DropDef; a0: number; a1: number; tier: number };
 
@@ -110,6 +114,8 @@ const OddsRing = forwardRef<RingHandle, Props>(function OddsRing(
     ref,
     () => ({
       skip: () => live.current.forEach((a) => a.finish()),
+      runes: () =>
+        Array.from(cRef.current?.querySelectorAll<HTMLElement>(".rune") ?? []),
       spin: (dropId, ms) =>
         new Promise<void>((resolve) => {
           const seg = segs.find((s) => s.drop.id === dropId);
@@ -163,10 +169,19 @@ const OddsRing = forwardRef<RingHandle, Props>(function OddsRing(
           // Click the needle each time a segment boundary passes under it.
           let last = -1;
           let raf = 0;
+          let litRunes = 0;
+          const runeEls = Array.from(c.querySelectorAll<HTMLElement>(".rune"));
+          const light = (n: number) => {
+            for (let k = litRunes; k < n; k++)
+              runeEls[k]?.setAttribute("data-on", "true");
+            litRunes = Math.max(litRunes, n);
+          };
           const from = r.b;
           const loop = () => {
             const t = Number(main.currentTime ?? 0) / ms;
-            const deg = from + (to.b - from) * spinEase(Math.min(1, t));
+            const p = spinEase(Math.min(1, t));
+            light(Math.floor(p * RUNES));
+            const deg = from + (to.b - from) * p;
             const under = ((-deg % 360) + 360) % 360;
             const i = segs.findIndex((s) => under >= s.a0 && under < s.a1);
             if (i !== last && last !== -1) {
@@ -186,6 +201,7 @@ const OddsRing = forwardRef<RingHandle, Props>(function OddsRing(
 
           const done = () => {
             cancelAnimationFrame(raf);
+            light(RUNES);
             live.current = [];
             resolve();
           };
@@ -287,35 +303,39 @@ const OddsRing = forwardRef<RingHandle, Props>(function OddsRing(
           </svg>
         </div>
 
-        {/* Ring three: runes, drifting at rest. */}
+        {/* Ring three: sixteen runes. They breathe at rest, ignite one by one
+            as a spin runs, and in rune boxes they carry the pull to the core. */}
         <div className="odds-layer odds-drift" aria-hidden>
           <div ref={cRef} className="odds-layer odds-spin">
             <svg viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`}>
               <circle
                 r={318}
                 fill="none"
-                stroke="oklch(1 0 0 / 0.14)"
+                stroke="oklch(0.85 0.12 var(--hue) / 0.22)"
                 strokeWidth={2}
                 strokeDasharray="2 10"
                 strokeLinecap="round"
               />
-              {Array.from({ length: 16 }, (_, i) => (
-                <image
-                  key={i}
-                  href={`/art/runes/rune-${i + 1}.webp`}
-                  width={40}
-                  height={40}
-                  x={-20}
-                  y={-338}
-                  opacity={0.8}
-                  transform={`rotate(${i * 22.5})`}
-                />
-              ))}
             </svg>
+            {Array.from({ length: RUNES }, (_, i) => (
+              <div
+                key={i}
+                className="rune"
+                style={{
+                  transform: `translate(-50%, -50%) rotate(${i * (360 / RUNES)}deg) translateY(${(-318 / 68) * 100}%)`,
+                  "--i": i,
+                }}
+              >
+                <img src={`/art/runes/rune-${i + 1}.webp`} alt="" draggable={false} />
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="odds-core">{children}</div>
+        <div className="odds-core">
+          <img className="odds-flare" src="/art/fx/flare.webp" alt="" aria-hidden />
+          {children}
+        </div>
       </div>
 
       <div ref={needleRef} className="odds-needle" aria-hidden>

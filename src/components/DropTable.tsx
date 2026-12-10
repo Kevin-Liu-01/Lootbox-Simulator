@@ -72,7 +72,7 @@ function DropTable({
                     width={36}
                     height={36}
                     loading="lazy"
-                    className="h-9 w-9 shrink-0 object-contain"
+                    className="h-9 w-9 shrink-0 rounded-[8px] object-contain"
                   />
                   <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">
                     {d.name}

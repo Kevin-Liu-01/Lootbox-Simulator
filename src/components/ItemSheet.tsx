@@ -56,7 +56,7 @@ export default function ItemSheet({
           <img
             src={itemArt(entry.drop.id)}
             alt={entry.drop.name}
-            className="mx-auto aspect-square w-[78%] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.5)]"
+            className="mx-auto aspect-square w-[78%] rounded-[14px] object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.5)]"
           />
           <h2 className="mt-3 text-center text-[28px] font-extrabold leading-tight">
             {entry.drop.name}
