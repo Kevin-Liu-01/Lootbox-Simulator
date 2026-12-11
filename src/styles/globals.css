@@ -33,6 +33,14 @@
   }
 }
 
+/* On a phone the ring gives up height so Open shows above the box rail on
+   first paint. svh, so the ring does not resize as Safari's bars move. */
+@media (max-width: 1023px) {
+  .ring-fit {
+    --odds: min(calc(100vw - 24px), 440px, max(240px, calc(100svh - 396px)));
+  }
+}
+
 html {
   background: var(--ground);
   color: var(--ink);

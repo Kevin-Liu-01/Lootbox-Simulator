@@ -52,6 +52,7 @@ export default function Game() {
   );
   const [toast, setToast] = useState<Toast | null>(null);
   const [discardOpen, setDiscardOpen] = useState(false);
+  const openRef = useRef<HTMLButtonElement>(null);
 
   const box = BOX_BY_ID.get(boxId) ?? START;
 
@@ -129,6 +130,17 @@ export default function Game() {
     if (!item) return;
     notify(`Discarded ${sheet.drop.name}`, discardItem(item.id));
   };
+
+  const undoToast = toast && (
+    <UndoToast
+      key={toast.key}
+      text={toast.text}
+      onUndo={() => {
+        toast.undo();
+        setToast(null);
+      }}
+    />
+  );
 
   const pointedDrop = pointed
     ? box.drops.find((d) => d.id === pointed)
@@ -214,6 +226,7 @@ export default function Game() {
 
             <div className="mt-6 flex max-w-[380px] flex-col gap-3">
               <button
+                ref={openRef}
                 type="button"
                 className="btn btn-go h-[60px] w-full text-[19px]"
                 onClick={() => open(box)}
@@ -288,7 +301,7 @@ export default function Game() {
             </div>
           </section>
 
-          <div className="order-1 flex flex-col items-center lg:order-2">
+          <div className="ring-fit order-1 flex flex-col items-center lg:order-2">
             <OddsRing box={box} lit={lit} onPoint={setPointed}>
               <img
                 key={box.id}
@@ -360,7 +373,10 @@ export default function Game() {
           drops={pull.drops}
           left={boxCounts.get(pull.box.name) ?? 0}
           onAgain={() => open(pull.box)}
-          onDone={() => setPull(null)}
+          onDone={() => {
+            setPull(null);
+            openRef.current?.focus();
+          }}
           onItem={(d) => setSheet({ drop: d, box: pull.box })}
         />
       )}
@@ -370,23 +386,18 @@ export default function Game() {
         owned={sheet ? (held.get(sheet.drop.name) ?? 0) : 0}
         onClose={() => setSheet(null)}
         onDiscard={discardHeld}
-      />
-
-      {toast && (
-        <UndoToast
-          key={toast.key}
-          text={toast.text}
-          onUndo={() => {
-            toast.undo();
-            setToast(null);
-          }}
-        />
-      )}
+      >
+        {sheet && undoToast}
+      </ItemSheet>
+      {!sheet && undoToast}
     </div>
   );
 }
 
-/** Lives in the top layer, so it shows above an open item sheet. */
+/** Lives in the top layer. While an item sheet is open it renders inside the
+ *  sheet's dialog, because a modal dialog makes everything outside it inert,
+ *  top layer included; the sheet opens in a layout effect, before this one
+ *  shows, so the toast stacks above it. */
 function UndoToast({ text, onUndo }: { text: string; onUndo: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
