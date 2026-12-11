@@ -1,80 +1,86 @@
 import "~/styles/globals.css";
 
-import { GeistSans } from "geist/font/sans";
-import { type Metadata } from "next";
-import { Theme } from "@radix-ui/themes";
+import { type Metadata, type Viewport } from "next";
+import localFont from "next/font/local";
+import {
+  SHORT_DESCRIPTION,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "~/site";
 
-import "@radix-ui/themes/styles.css";
+// Katagami (OFL 1.1, https://github.com/Kevin-Liu-01/Katagami), subset to Latin.
+const round = localFont({
+  src: "../fonts/KatagamiRound-latin.woff2",
+  weight: "100 900",
+  variable: "--font-round",
+  display: "swap",
+});
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lootboxsimulator.vercel.app";
+export const viewport: Viewport = {
+  themeColor: "#0b0a18",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+const OG_ALT =
+  "Lootbox Simulator: the Aether Gate on its ring of odds, with its drop table and the nine boxes";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
-    template: "%s | Lootbox Simulator",
-  },
-  description:
-    "Experience the thrill of opening lootboxes without spending a dime. Unbox crates, summon portals, reveal runes, and collect rare items across multiple game-inspired lootbox types. Quantum Cache, Aether Gate, Chromatic Case, Star Drops, and more await!",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
+    "loot box simulator",
     "lootbox",
     "loot box",
+    "gacha simulator",
     "gacha",
-    "simulator",
-    "game",
+    "case opening",
     "crate opening",
-    "item collection",
-    "collector",
-    "free",
-    "browser game",
-    "loot crate",
-    "gacha game",
+    "star drop",
+    "drop rates",
+    "odds",
     "RNG",
+    "item collection",
+    "browser game",
+    "free game",
   ],
-  authors: [{ name: "Lootbox Simulator" }],
-  creator: "Lootbox Simulator",
-  publisher: "Lootbox Simulator",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  authors: [{ name: "Kevin Liu", url: "https://www.kevinliu.studio" }],
+  creator: "Kevin Liu",
+  publisher: "Kevin Liu",
+  category: "games",
+  alternates: { canonical: "/" },
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     type: "website",
-    url: siteUrl,
-    title: "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
-    description:
-      "Experience the thrill of opening lootboxes without spending a dime. Unbox crates, summon portals, reveal runes, and collect rare items across multiple game-inspired lootbox types.",
-    siteName: "Lootbox Simulator",
-    images: [
-      {
-        url: "/images/gameplay.png",
-        width: 3066,
-        height: 1604,
-        alt: "Lootbox Simulator – Opening lootboxes and collecting rare items",
-      },
-    ],
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SHORT_DESCRIPTION,
     locale: "en_US",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: OG_ALT }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lootbox Simulator – Open Crates, Collect Rare Items & Test Your Luck",
-    description:
-      "Experience the thrill of opening lootboxes without spending a dime. Unbox crates, summon portals, reveal runes, and collect rare items.",
-    images: ["/images/gameplay.png"],
-    creator: "@lootboxsimulator",
+    title: SITE_TITLE,
+    description: SHORT_DESCRIPTION,
+    creator: "@kevskgs",
+    images: [{ url: "/og.jpg", alt: OG_ALT }],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  icons: [{ rel: "icon", url: "/favicon.ico" }],
-  applicationName: "Lootbox Simulator",
-  category: "games",
+  appleWebApp: { capable: true, title: "Lootbox", statusBarStyle: "black-translucent" },
 };
 
-// The game's author: the same Person (by @id) as on www.kevinliu.studio, so search engines read one author across
-// Kevin's sites.
+// The game's author: the same Person (by @id) as on www.kevinliu.studio, so
+// search engines read one author across Kevin's sites.
 const KEVIN = {
   "@type": "Person",
   "@id": "https://www.kevinliu.studio/#kevin",
@@ -88,24 +94,52 @@ const KEVIN = {
 };
 const JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Lootbox Simulator",
-  url: siteUrl,
-  author: KEVIN,
-  creator: KEVIN,
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SHORT_DESCRIPTION,
+      inLanguage: "en",
+      author: KEVIN,
+      creator: KEVIN,
+    },
+    {
+      "@type": ["VideoGame", "WebApplication"],
+      "@id": `${SITE_URL}/#game`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      image: `${SITE_URL}/og.jpg`,
+      genre: ["Simulation", "Collection", "Gacha"],
+      gamePlatform: "Web browser",
+      applicationCategory: "GameApplication",
+      operatingSystem: "Any",
+      playMode: "SinglePlayer",
+      numberOfPlayers: { "@type": "QuantitativeValue", value: 1 },
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      license: "https://opensource.org/licenses/MIT",
+      sameAs: ["https://github.com/Kevin-Liu-01/Lootbox-Simulator"],
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      author: KEVIN,
+      creator: KEVIN,
+    },
+  ],
 }).replace(/</g, "\\u003c");
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable}`}>
-      <body className="min-h-screen bg-[#0f0d1a] antialiased">
+    <html lang="en" className={`${round.variable}`}>
+      <body className="bg-ground font-sans text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON_LD }}
         />
-        <Theme>{children}</Theme>
+        {children}
       </body>
     </html>
   );
