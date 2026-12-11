@@ -1,11 +1,17 @@
 "use client";
 
 import { Trash2Icon, XIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { formatOdds, oddsOf } from "~/game/draw";
 import { RARITY_LABEL, rank } from "~/game/rarity";
 import { type BoxDef, type DropDef } from "~/game/types";
 import { itemArt } from "./art";
+
+// Layout effects run before every child's passive effect, so the sheet opens
+// before an undo toast mounting inside it shows, and the toast stacks above it
+// in the top layer. Plain effect on the server, where neither runs.
+const useOpenEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export default function ItemSheet({
   entry,
@@ -22,7 +28,7 @@ export default function ItemSheet({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useOpenEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (entry && !d.open) d.showModal();

@@ -394,9 +394,10 @@ export default function Game() {
   );
 }
 
-/** Lives in the top layer, so it shows above an open item sheet. While the
- *  sheet is open it renders inside the sheet's dialog, because a modal dialog
- *  makes everything outside it inert, top layer included. */
+/** Lives in the top layer. While an item sheet is open it renders inside the
+ *  sheet's dialog, because a modal dialog makes everything outside it inert,
+ *  top layer included; the sheet opens in a layout effect, before this one
+ *  shows, so the toast stacks above it. */
 function UndoToast({ text, onUndo }: { text: string; onUndo: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

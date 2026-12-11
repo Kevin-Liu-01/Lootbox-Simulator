@@ -349,6 +349,15 @@ export default function Ceremony({
       // An item sheet over the reveal handles its own keys: Escape closes
       // only the sheet.
       if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      if (e.key === "Tab") {
+        // aria-modal: Tab cycles through the opening's own buttons.
+        const els = [...(rootRef.current?.querySelectorAll("button") ?? [])];
+        const at = els.indexOf(document.activeElement as HTMLButtonElement);
+        const n = els.length;
+        e.preventDefault();
+        els[e.shiftKey ? (at <= 0 ? n : at) - 1 : (at + 1) % n]?.focus();
+        return;
+      }
       if (phase === "reveal") {
         if (e.key === "Escape") onDone();
         return;
