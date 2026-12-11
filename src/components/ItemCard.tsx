@@ -47,7 +47,7 @@ export default function ItemCard({
             className="aspect-square w-full rounded-[12px] object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-out group-hover:scale-105"
           />
           <span
-            className={`mt-2 line-clamp-2 font-bold leading-tight text-ink ${big ? "text-2xl" : "text-[13px] sm:text-base"}`}
+            className={`mt-2 line-clamp-3 font-bold leading-tight text-ink ${big ? "text-2xl" : "text-[13px] sm:text-base"}`}
           >
             {drop.name}
           </span>

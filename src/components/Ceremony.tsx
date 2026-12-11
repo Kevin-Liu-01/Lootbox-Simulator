@@ -346,7 +346,9 @@ export default function Ceremony({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented) return;
+      // An item sheet over the reveal handles its own keys: Escape closes
+      // only the sheet.
+      if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
       if (phase === "reveal") {
         if (e.key === "Escape") onDone();
         return;

@@ -12,11 +12,13 @@ export default function ItemSheet({
   owned,
   onClose,
   onDiscard,
+  children,
 }: {
   entry: { drop: DropDef; box: BoxDef } | null;
   owned: number;
   onClose: () => void;
   onDiscard?: () => void;
+  children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
 
@@ -90,6 +92,7 @@ export default function ItemSheet({
           )}
         </div>
       )}
+      {children}
     </dialog>
   );
 }
